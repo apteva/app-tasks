@@ -46,7 +46,11 @@ provides:
     - name: tasks_list
       description: List the open or recent tasks for this instance.
 runtime:
-  kind: service
+  kind: source
+  source:
+    repo: github.com/apteva/app-tasks
+    ref: main
+    entry: .
   image: ghcr.io/apteva/app-tasks:0.1.0
   port: 8080
   health_check: /health
